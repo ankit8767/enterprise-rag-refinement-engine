@@ -1,0 +1,26 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.coverage
+
+# secrets and local state
+.env
+.env.*
+!.env.example
+*.pem
+secrets.yaml
+
+# local data
+qdrant_storage/
+processed/
+
+# editors and os
+.idea/
+.vscode/
+.DS_Store
