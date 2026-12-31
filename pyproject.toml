@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-rag-refinement-engine"
+version = "0.1.0"
+description = "Retrieval pipeline that refines, verifies and grounds answers before they leave the service."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ankit Tiwari", email = "at8767@gmail.com" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["refinery*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
