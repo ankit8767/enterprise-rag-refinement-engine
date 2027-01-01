@@ -1,0 +1,9 @@
+# example settings file. every key is optional.
+# environment variables override anything set here.
+# the gemini key is never read from this file, use GEMINI_API_KEY.
+
+store = "memory"          # memory or qdrant
+qdrant_url = "http://localhost:6333"
+top_k = 20                # candidates fetched from the store
+keep_k = 5                # passages kept after refinement
+min_score = 0.2           # drop passages scoring below this
