@@ -40,6 +40,20 @@ settings = load_settings("examples/config.toml")
 
 The API key is only read from the environment and is hidden from `repr`. Bad values raise `refinery.errors.ConfigError` with a message that names the setting. Copy `.env.example` to `.env` for a local setup.
 
+## Loading and chunking documents
+
+Local `.txt` and `.md` files are loaded from a file or a folder, then split into chunks that never exceed a fixed size. Breaks prefer paragraphs, then lines, then sentences, then words, and neighbouring chunks share a small overlap.
+
+```python
+from refinery.ingest import chunk_documents, load_path
+
+documents = load_path("docs/")
+chunks = chunk_documents(documents, size=800, overlap=100)
+print(chunks[0].id, len(chunks))
+```
+
+Files must be utf-8 and under 2 MB. Problems raise `IngestError`.
+
 ## License
 
 MIT, see `LICENSE`.

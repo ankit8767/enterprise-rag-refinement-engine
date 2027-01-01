@@ -7,3 +7,7 @@ class RefineryError(Exception):
 
 class ConfigError(RefineryError):
     """Settings are missing, unreadable or fail validation."""
+
+
+class IngestError(RefineryError):
+    """Documents could not be loaded or split into chunks."""
